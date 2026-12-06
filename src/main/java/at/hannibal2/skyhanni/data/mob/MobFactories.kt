@@ -23,7 +23,8 @@ object MobFactories {
                 armorStand = armorStand,
                 name = this.group("name"),
                 additionalEntities = extraEntityList,
-                levelOrTier = this.groupOrNull("tier")?.romanToDecimal() ?: 5,
+                level = this.groupOrNull("level")?.toInt() ?: -1,
+                tier = this.groupOrNull("tier")?.romanToDecimal() ?: 5,
                 hypixelTypes = this.groupOrNull("mobtype").orEmpty(),
             )
         }
@@ -40,7 +41,7 @@ object MobFactories {
                 category = MobCategory.BOSS,
                 armorStand = armorStand,
                 name = overriddenName ?: this.group("name"),
-                levelOrTier = group("level")?.takeIf { it.isNotEmpty() }?.toInt() ?: -1,
+                level = group("level")?.takeIf { it.isNotEmpty() }?.toInt() ?: -1,
                 additionalEntities = extraEntityList,
                 hypixelTypes = this.groupOrNull("mobtype").orEmpty(),
             )
@@ -81,7 +82,7 @@ object MobFactories {
                     this.group("corrupted")?.isNotEmpty() ?: false,
                 ),
                 additionalEntities = extraEntityList,
-                levelOrTier = this.group("level")?.takeIf { it.isNotEmpty() }
+                level = this.group("level")?.takeIf { it.isNotEmpty() }
                     ?.toInt() ?: -1,
                 hypixelTypes = this.groupOrNull("mobtype").orEmpty(),
             )

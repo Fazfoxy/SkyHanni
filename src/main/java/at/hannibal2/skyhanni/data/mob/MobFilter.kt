@@ -351,7 +351,7 @@ object MobFilter {
                     armorStand,
                     name = name,
                     ownerName = owner,
-                    levelOrTier = level,
+                    level = level,
                 ),
             )
         }

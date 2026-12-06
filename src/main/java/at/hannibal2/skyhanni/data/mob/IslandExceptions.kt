@@ -162,7 +162,7 @@ object IslandExceptions {
     private fun deepCaverns(baseEntity: LivingEntity) = when {
         baseEntity is Creeper && baseEntity.baseMaxHealth.derpy() == 120 ->
             MobData.MobResult.found(
-                Mob(baseEntity, MobCategory.BASIC, name = "Sneaky Creeper", levelOrTier = 3),
+                Mob(baseEntity, MobCategory.BASIC, name = "Sneaky Creeper", level = 3),
             )
 
         else -> null
@@ -183,7 +183,7 @@ object IslandExceptions {
             armorStand != null &&
             armorStand.cleanName == "[Lv100] Bal ???❤" ->
             MobData.MobResult.found(
-                Mob(baseEntity, MobCategory.BOSS, armorStand, "Bal", levelOrTier = 100),
+                Mob(baseEntity, MobCategory.BOSS, armorStand, "Bal", level = 100),
             )
 
         else -> null
@@ -286,7 +286,7 @@ object IslandExceptions {
                     armorStand = extraEntityList[1],
                     name = this.group("name"),
                     additionalEntities = extraEntityList,
-                    levelOrTier = this.group("level").toInt(),
+                    level = this.group("level").toInt(),
                 ),
             )
         } ?: MobData.MobResult.somethingWentWrong

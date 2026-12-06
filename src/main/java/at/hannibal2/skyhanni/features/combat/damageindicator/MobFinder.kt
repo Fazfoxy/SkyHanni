@@ -279,7 +279,7 @@ class MobFinder {
         }
 
         "Inferno Demonlord" -> {
-            when (mob.levelOrTier) {
+            when (mob.tier) {
                 1 -> EntityResult(bossType = BossType.SLAYER_BLAZE_1)
                 2 -> EntityResult(bossType = BossType.SLAYER_BLAZE_2)
                 3 -> EntityResult(bossType = BossType.SLAYER_BLAZE_3)
@@ -329,7 +329,7 @@ class MobFinder {
 
     private fun tryAddEntityEnderman(mob: Mob): EntityResult? {
         if (mob.name != "Voidgloom Seraph") return null
-        return when (mob.levelOrTier) {
+        return when (mob.tier) {
             1 -> EntityResult(bossType = BossType.SLAYER_ENDERMAN_1)
             2 -> EntityResult(bossType = BossType.SLAYER_ENDERMAN_2)
             3 -> EntityResult(bossType = BossType.SLAYER_ENDERMAN_3)
@@ -363,7 +363,7 @@ class MobFinder {
     }
 
     private fun tryAddEntityZombie(mob: Mob) = when (mob.name) {
-        "Revenant Horror" -> when (mob.levelOrTier) {
+        "Revenant Horror" -> when (mob.tier) {
             1 -> EntityResult(bossType = BossType.SLAYER_ZOMBIE_1)
             2 -> EntityResult(bossType = BossType.SLAYER_ZOMBIE_2)
             3 -> EntityResult(bossType = BossType.SLAYER_ZOMBIE_3)
@@ -400,7 +400,7 @@ class MobFinder {
 
     private fun tryAddEntitySpider(mob: Mob): EntityResult? {
         if (mob.name == "Tarantula Broodfather") {
-            return when (mob.levelOrTier) {
+            return when (mob.tier) {
                 1 -> EntityResult(bossType = BossType.SLAYER_SPIDER_1)
                 2 -> EntityResult(bossType = BossType.SLAYER_SPIDER_2)
                 3 -> EntityResult(bossType = BossType.SLAYER_SPIDER_3)
@@ -424,15 +424,15 @@ class MobFinder {
 
     private fun checkArachne(mob: Mob): EntityResult? {
         if (mob.name != "Arachne") return null
-        return when (mob.levelOrTier) {
-            300 -> EntityResult(bossType = BossType.ARACHNE_SMALL)
-            500 -> EntityResult(bossType = BossType.ARACHNE_BIG)
+        return when (mob.level) {
+            87 -> EntityResult(bossType = BossType.ARACHNE_SMALL)
+            143 -> EntityResult(bossType = BossType.ARACHNE_BIG)
             else -> null
         }
     }
 
     private fun tryAddEntityWolf(mob: Mob) = if (mob.name == "Sven Packmaster") {
-        when (mob.levelOrTier) {
+        when (mob.tier) {
             1 -> EntityResult(bossType = BossType.SLAYER_WOLF_1)
             2 -> EntityResult(bossType = BossType.SLAYER_WOLF_2)
             3 -> EntityResult(bossType = BossType.SLAYER_WOLF_3)

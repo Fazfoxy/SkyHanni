@@ -22,7 +22,7 @@ object OtherPlayersSlayerApi {
         if (mob.category != MobCategory.SLAYER) return
 
         val owner = mob.owner?.ownerName
-        val tier = mob.levelOrTier
+        val tier = mob.tier ?: return
         val name = mob.name
         val slayerType = SlayerType.getByName(name) ?: run {
             ErrorManager.logErrorStateWithData(

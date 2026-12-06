@@ -29,7 +29,7 @@ object SlayerSpiderFeatures {
         }
     }
 
-    private fun Mob.isRightTier() = category == MobCategory.SLAYER && (levelOrTier in 3..5) && name == "Tarantula Broodfather"
+    private fun Mob.isRightTier() = category == MobCategory.SLAYER && (tier in 3..5) && name == "Tarantula Broodfather"
 
     @HandleEvent(onlyOnSkyblock = true)
     private fun onEntityClick(event: EntityClickEvent) {

@@ -354,7 +354,7 @@ object CopyNearbyEntitiesCommand {
         if (mob.owner != null) {
             add("Owner: ${mob.owner.ownerName}")
         }
-        add("Level or Tier: ${mob.levelOrTier.takeIf { it != -1 }}")
+        add("Level or Tier: ${mob.level.takeIf { it != -1 }}")
         if (mob.category == MobCategory.DUNGEON) {
             add("Is Starred: ${mob.hasStar}")
             add("Attribute: ${mob.attribute ?: "NONE"}")

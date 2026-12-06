@@ -55,9 +55,14 @@ import java.util.UUID
  * @property attribute Valid for: [MobCategory.DUNGEON]
  *
  * The attribute of the Mob.
- * @property levelOrTier Valid for: [MobCategory.BASIC], [MobCategory.SLAYER]
+ * @property level Valid for: [MobCategory.BASIC], [MobCategory.SLAYER]
  *
- * The level or tier of the Mob.
+ * The level of the Mob.
+ *
+ * @property tier Valid for: [MobCategory.SLAYER]
+ *
+ * The tier of the Mob.
+ *
  * @property hologram1 Valid for: [MobCategory.BASIC], [MobCategory.SLAYER]
  *
  * Gives back the first additional armor stand.
@@ -82,7 +87,8 @@ class Mob(
     private var ownerName: String? = null,
     val hasStar: Boolean = false,
     val attribute: MobFilter.DungeonAttribute? = null,
-    val levelOrTier: Int = -1,
+    val level: Int = -1,
+    val tier: Int? = null,
     val hypixelTypes: String = "",
 ) {
 
