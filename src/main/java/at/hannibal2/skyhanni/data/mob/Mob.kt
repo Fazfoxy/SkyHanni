@@ -208,7 +208,7 @@ class Mob(
         }
         val nameStand = armorStand?.getLorenzVec()
         val ownerStands = listOfNotNull(hologram2) +
-            nameStand?.getEntitiesNearby<ArmorStand>(1.0)?.sortedBy { it.getLorenzVec().distance(nameStand) }.orEmpty()
+            nameStand?.getEntitiesNearby<ArmorStand>(1.0)?.filter { it.id > this.id }?.sortedBy { it.getLorenzVec().distance(nameStand) }.orEmpty()
         owner = ownerStands.firstNotNullOfOrNull { stand ->
             summonOwnerPattern.matchMatcher(stand.cleanName) { group("name") }
         }?.let { MobUtils.Ownership(it) }
